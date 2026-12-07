@@ -30,7 +30,7 @@ export default function OpengraphImage() {
           {headline}
         </div>
         <div style={{ display: "flex", fontSize: 26, color: "#9c4221" }}>
-          MedianCMS · Cardboard.Trading · PyxTrace · UniRGB · IEEE Access
+          Profound CMS · Cardboard.Trading · PyxTrace · UniRGB · IEEE Access
         </div>
       </div>
     ),

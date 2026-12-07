@@ -8,20 +8,20 @@ project: "pyxtrace"
 
 Most performance checks in CI time something, compare it to last time, and fail if it got slower by more than some percent. The idea is fine. The measurement is the problem.
 
-Here is the same unchanged code run seven times on an idle laptop:
+Here is the same unchanged code run seven times:
 
 ```
 wall-clock       : 2.06ms  2.06ms  2.20ms  2.04ms  2.06ms  2.05ms  2.17ms   → 3.1% spread
-operation counts : 3196    3196    3196    3196    3196    3196    3196     → 0.0% spread
+operation counts : 3196    3196    3196    3196    3196    3196    3196     (identical in this example)
 ```
 
-A 3.1% spread is the good case. A shared CI runner with a noisy neighbour does worse, and sub-millisecond workloads swing past 15%. So you pick a threshold. Set it tight and the job fails on code nobody touched. Set it wide and a real 8% regression walks straight through. After enough false alarms, people delete the job.
+Timing fluctuates even when the code is unchanged. Tight thresholds can trigger false alarms; wide thresholds can let regressions pass. That makes wall-clock results a poor basis for a deterministic CI gate.
 
-The second line in that output is why PyxTrace 2.x exists. The counts aren't "stable". They're identical.
+The second line in that output is why PyxTrace 2.x exists. For the same code, input and Python minor version, the counts in this example are identical.
 
 ## What it counts
 
-PyxTrace runs your script under a tracer and counts two things per function: how many times it was called and how many lines it executed. Same code, same input, same counts, every run, on any machine.
+PyxTrace runs your script under a tracer and counts two things per function: how many times it was called and how many lines it executed. For the same code, input and Python minor version, the counts are identical across runs.
 
 Runs are saved under the commit they came from, so `pyxtrace diff HEAD~1 HEAD` compares two commits and exits 1 if any function grew past the threshold (10% by default). That's all a CI step needs. Since a commit always produces the same bytes, the base run can be cached instead of re-recorded on every PR.
 
@@ -43,8 +43,6 @@ The repo ships a small example: an order processor with a batched customer looku
 ```
 
 Three functions grew, but they're ranked. `process_order` is first because that's where the extra work was introduced. `execute` and `fetch_customer` only grew because they're now called more often.
-
-I spent a lot of this year removing N+1 queries from a production API, and finding them was always the slow part. This is the output I wanted in the PR instead.
 
 ## Why it doesn't say "N+1"
 

@@ -10,7 +10,7 @@ read a list of it. No Drawing Set metaphor, no exploded architecture, no 3D.
 > I build the parts of software that have to be right, and the tools that prove they are.
 
 Every featured item supports that line: tenant scoping and a route-rename engine
-(MedianCMS), a security audit and a never-guess rules validator (Cardboard), a CI gate
+(Profound CMS), a security audit and a never-guess rules validator (Cardboard), a CI gate
 that counts instead of timing (PyxTrace), hardware writes fenced so they can't brick
 anything (UniRGB). The site's own voice follows from it: every claim has a source, and
 what wasn't Abhineet's is said plainly.
@@ -23,7 +23,7 @@ rishivhavle.works was studied on 2026-12-05 and again on 2026-12-06.
 |---|---|---|
 | Year-grouped project register ("62 projects · 4 years") | Volume reads as momentum in two seconds | `/work` groups by year with category filters. No volume framing: the long tail is honest about being small |
 | One "best work" with a live product preview | The visitor knows where to look first | Four flagship projects, each with its own specimen (a demo, a recording or real screenshots) |
-| "Measured, then fixed" band with struck-through *from* values | Concrete, checkable numbers | Only numbers with a source. PyxTrace's seven real runs drive an interactive chart. MedianCMS has no *after* numbers, so none are shown |
+| "Measured, then fixed" band with struck-through *from* values | Concrete, checkable numbers | Only numbers with a source. PyxTrace's seven real runs drive an interactive chart. The CMS work has no *after* numbers, so none are shown |
 | Open-source PR cards | Shows work in other people's code | Folded into Experience and the archive, because the public PR list is short |
 | Personal "Good evening" block | Reads as a person | About + Now, written in Abhineet's own register |
 
@@ -42,7 +42,7 @@ this person.
 | 1 | Hero status board: four verified facts rendered as a passing check run, each linked to its proof | 4 | 5 | 1 | 5 | **Built.** The one orchestrated motion moment |
 | 2 | Brand statement as the H1, role line beneath | 4 | 5 | 1 | 5 | **Built** |
 | 3 | PyxTrace noise chart: the README's seven real runs, a threshold slider showing wall-clock false alarms vs. counts that never move | 5 | 5 | 2 | 5 | **Built** |
-| 4 | MedianCMS resolver playground: min() vs average, 90 threshold, example bindings | 5 | 5 | 2 | 5 | **Built**, labelled as an illustration with example data |
+| 4 | CMS resolver playground: min() vs average, 90 threshold, example bindings | 5 | 5 | 2 | 5 | **Built**, labelled as an illustration with example data |
 | 5 | "Who built what" ledger on every project (mine / shared / not mine) | 3 | 5 | 1 | 5 | **Built**, from existing attribution data |
 | 6 | Real product screenshots in a quiet browser frame | 4 | 4 | 1 | 4 | Built, then held back: no screenshots ship until each product owner clears them |
 | 7 | PyxTrace's real CLI recording as an accessible video | 4 | 4 | 1 | 5 | **Built** (mp4 with controls; no autoplay under reduced motion) |

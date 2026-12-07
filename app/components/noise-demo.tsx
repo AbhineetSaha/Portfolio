@@ -3,9 +3,8 @@
 import { useId, useState } from "react";
 
 /**
- * Seven runs of the same unchanged code on an idle laptop, from PyxTrace's
- * README (`python benchmarks/overhead.py`). Run 1 is the baseline; each later
- * run is what a CI gate would compare against it.
+ * Seven runs from PyxTrace's documented example. Run 1 is the baseline; each
+ * later run is what a CI gate would compare against it.
  */
 const wall = [2.06, 2.06, 2.2, 2.04, 2.06, 2.05, 2.17];
 const ops = 3196;
@@ -103,7 +102,7 @@ export function NoiseDemo() {
             viewBox={`0 0 ${W} ${H}`}
             className="mt-3 h-auto w-full overflow-visible"
             role="img"
-            aria-label={`${ops} operations on every run: zero change at any threshold.`}
+            aria-label={`${ops} operations on each displayed run.`}
           >
             <line x1="0" x2={W} y1={zero} y2={zero} stroke="var(--pass)" strokeWidth="2" />
             {deltas.map((_, i) => (
@@ -118,7 +117,7 @@ export function NoiseDemo() {
               </text>
             ))}
             <text x="0" y={zero - 12} className="fill-pass font-mono text-[17px]">
-              {ops.toLocaleString("en")} operations, every run
+              {ops.toLocaleString("en")} operations in this example
             </text>
           </svg>
         </div>
@@ -152,7 +151,7 @@ export function NoiseDemo() {
         <summary className="cursor-pointer hover:text-ink">The seven runs</summary>
         <pre className="mt-3 overflow-x-auto font-mono text-xs leading-relaxed text-ink sm:text-[0.71875rem] lg:text-[0.6875rem] xl:text-[0.71875rem]">
 {`wall-clock       : ${wall.map((w) => `${w.toFixed(2)}ms`).join("  ")}   → 3.1% spread
-operation counts : ${wall.map(() => ops).join("    ")}     → 0.0% spread`}
+operation counts : ${wall.map(() => ops).join("    ")}`}
         </pre>
         <p className="mt-2">
           From PyxTrace&rsquo;s README, <span className="font-mono text-xs">benchmarks/overhead.py</span>.

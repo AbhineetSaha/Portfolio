@@ -4,5 +4,7 @@
 /projects/saferoute-india /work 308
 /projects/:project /work/:project 308
 /projects/:project/:slug /work/:project/:slug 308
-/work/profound /work/median-cms 308
-/work/profound/:slug /work/median-cms/:slug 308
+/work/median-cms /work/profound-cms 308
+/work/median-cms/:slug /work/profound-cms/:slug 308
+/work/profound /work/profound-cms 308
+/work/profound/:slug /work/profound-cms/:slug 308

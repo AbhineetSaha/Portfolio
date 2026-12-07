@@ -10,7 +10,7 @@ export const site = {
   name: "Abhineet Saha",
   role: "Software Engineer",
   description:
-    "Software engineer building backend systems, data correctness and developer tooling. MedianCMS, Cardboard, PyxTrace, UniRGB. IEEE Access co-author.",
+    "Software Engineer building backend systems, data correctness and developer tooling.",
   location: "India",
 };
 
@@ -29,16 +29,16 @@ export const links = {
 
 /** The hero's check run: four facts, each linked to where it can be checked. */
 export const statusBoard = [
-  { status: "production", name: "MedianCMS", detail: "multi-tenant CMS, team of six", href: "/work/median-cms" },
+  { status: "production", name: "Profound", detail: "multi-tenant CMS, team of six", href: "/work/profound-cms" },
   { status: "production", name: "Cardboard.Trading", detail: "Rust on Cloudflare Workers", href: "/work/cardboard-trading" },
   { status: "released", name: "pyxtrace 4.0.0", detail: "on PyPI, MIT", href: "https://pypi.org/project/pyxtrace/" },
-  { status: "published", name: "IEEE Access, 2026", detail: "second author", href: "/research" },
+  { status: "published", name: "IEEE Access, 2026", detail: "Second Author", href: "/research" },
 ];
 
 /** Supporting line, then the introduction. This is the part people actually read. */
 export const intro = [
-  "Backend systems, data correctness and developer tooling.",
-  "I work on the layer underneath products: the database, the migration, the test that catches a regression before a user does. Most recently that meant a multi-tenant CMS, MedianCMS, and a Rust card catalog running at the edge, Cardboard. On my own time I build tools that measure honestly. PyxTrace is a CI gate that counts work instead of timing it, and UniRGB controls PC lighting without vendor software.",
+  "Software Engineer building backend systems, data correctness and developer tooling.",
+  "I work on the layer underneath products: the database, the migration, the test that catches a regression before a user does. Most recently that meant a multi-tenant CMS platform during my Profound contract, and a Rust card catalog running at the edge, Cardboard. On my own time I build tools that measure honestly. PyxTrace is a CI gate that counts work instead of timing it, and UniRGB controls PC lighting without vendor software.",
 ];
 
 export const now = [
@@ -172,34 +172,28 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "median-cms",
+    slug: "profound-cms",
     sheet: "A-101",
     rank: 1,
     hasPage: true,
     visibility: "public",
-    name: "MedianCMS",
+    name: "Profound",
     tagline:
       "Tenancy, performance, tests and a route-rename engine for a multi-tenant headless CMS.",
     summary:
-      "MedianCMS is a multi-tenant headless CMS: typed schemas, a block page builder, a media library, a routing engine and live preview. It isn't my project. Six engineers build it, and two of them own more of it than I do. From January to August 2026 I worked on the parts that decide whether a multi-tenant product can be trusted: who can read what, how fast routes resolve, what happens when an editor renames a URL, and whether a regression gets caught before it ships.",
+      "The CMS platform I worked on during my Profound contract was established under a different product identity after my engagement ended. It is now a multi-tenant headless CMS with typed schemas, a block page builder, a media library, routing and live preview. I contributed to the platform; it is not my project.",
     description:
-      "How I worked on tenancy, performance, tests and a confidence-scored route-rename engine for MedianCMS.",
+      "How I contributed to a multi-tenant CMS platform during a Profound contract.",
     pillar: "Products & Platforms",
     categories: ["Software Engineering", "Full Stack"],
     status: "Production",
     year: 2026,
-    period: "Jan–Aug 2026",
-    role: "Software engineer, contract",
+    period: "January 2026 – August 2026",
+    role: "Software Engineer (Contract)",
     team: "Six engineers",
     stack: ["TypeScript", "Next.js", "tRPC", "PostgreSQL", "PL/pgSQL", "Vitest"],
-    links: [
-      { label: "mediancms.com", href: "https://mediancms.com" },
-      {
-        label: "create-median-app",
-        href: "https://www.npmjs.com/package/create-median-app",
-      },
-    ],
-    lede: "A multi-tenant headless CMS. I worked on the parts that decide whether it can be trusted.",
+    links: [],
+    lede: "CMS platform work during my Profound contract.",
     brief: {
       problem:
         "Many client websites share one database, so a missed tenant filter is a data leak, not a bug. And renaming a URL silently orphaned every page bound to it, so editors had to ask an engineer to do it by hand.",
@@ -274,7 +268,7 @@ export const projects: Project[] = [
     status: "Production",
     year: 2026,
     period: "Oct 2026 – present",
-    role: "Software engineer, with the owner",
+    role: "Engineering Contributor",
     team: "With the product's owner",
     stack: ["Rust", "Leptos", "Cloudflare Workers", "D1", "R2", "Queues", "Playwright"],
     links: [
@@ -349,6 +343,7 @@ export const projects: Project[] = [
         h: "The deck builder, twice",
         p: [
           "I wrote the original deck builder in TypeScript for the earlier codebase, then ported it to Rust. It parses MTGO, Arena, Moxfield and Archidekt lists, resolves all names in one batched database session, and totals in integer cents. The port fixed a bug where foil and etched marks (*F*/*E*) were read as collector numbers, which priced the wrong printing. The owner later built the v2 deck workspace on top.",
+          "Rust development on the platform, including porting the deck builder from TypeScript to Rust.",
         ],
       },
       {
@@ -389,12 +384,12 @@ export const projects: Project[] = [
     summary:
       "Fails a pull request when it makes Python code do more work. Counts function calls and lines executed instead of timing them, so the same commit on the same Python gives the same numbers every run. Published to PyPI as pyxtrace, MIT licensed.",
     description:
-      "PyxTrace: a deterministic performance-regression gate for Python CI. Counts, not timings.",
+      "A performance-regression check for Python CI. It counts function calls and lines executed instead of timing them. Published on PyPI. Work began in April 2025 with an interactive execution tracer, which later evolved into the current regression-check tool.",
     pillar: "Developer Tools & Infrastructure",
     categories: ["Developer Tools", "Open Source"],
     status: "Released",
     year: 2025,
-    period: "Sep 2025 – present",
+    period: "Apr 2025 – present",
     role: "Author",
     team: null,
     stack: ["Python", "sys.settrace", "sys.monitoring", "pytest", "Rich", "GitHub Actions"],
@@ -405,7 +400,7 @@ export const projects: Project[] = [
     lede: "A CI gate that fails a pull request when Python code does more work, not when a timer wobbles.",
     brief: {
       problem:
-        "Wall-clock benchmarks are too noisy to gate on. Seven runs of unchanged code spread 3.1% on an idle laptop, and shared CI runners are worse. Set the threshold tight and it fails on code nobody touched; set it wide and real regressions walk through. Most teams end up deleting the job.",
+        "Wall-clock timings can vary even when code is unchanged, making fixed thresholds difficult to tune. A narrow threshold can create false alarms, while a wide threshold can miss regressions.",
       built: [
         "The tracer, the run format, the diff and its attribution, and the CLI, from a v1 visual tracer to 4.0.0.",
         "4.0.0 runs your existing pytest suite on both commits, each in its own git worktree, and re-runs only the tests the change can reach.",
@@ -422,7 +417,7 @@ export const projects: Project[] = [
       overview:
         "A CI gate for Python performance regressions. Since 4.0.0, pyxtrace diff main HEAD runs the project's existing pytest suite on both commits, each in its own git worktree, counts the calls and lines each function executes, and reports which changed function caused the growth. If any function grew past the threshold, it exits 1 and the build fails.",
       problem:
-        "Wall-clock benchmarks are too noisy to gate on. Seven timed runs of the same unchanged code on an idle machine spread by 3.1%; a shared CI runner is worse, and sub-millisecond workloads swing past 15%. So the threshold is either tight and flaky or wide and blind, and most teams end up deleting the job. Operation counts on the same seven runs were identical.",
+        "Wall-clock timings can vary even when code is unchanged, making fixed thresholds difficult to tune. A narrow threshold can create false alarms, while a wide threshold can miss regressions. PyxTrace compares operation counts instead, scoped to a consistent Python interpreter.",
       contribution: [
         "Designed and wrote the tool: the tracer, the run format, the diff and its attribution, and the CLI.",
         "Rewrote it for 2.x. Version 1 was a live visual tracer for bytecode, heap and syscalls; 2.x is a regression gate. Published to PyPI, supporting Python 3.10 and up.",
@@ -463,20 +458,20 @@ export const projects: Project[] = [
     name: "PostDock",
     tagline: "An AI-native studio: data, models, agents, products and growth.",
     summary:
-      "PostDock is an AI-native studio where I work on engineering. As described on postdock.co, it offers AI Lab (data, models, agents), Product, Growth and Launch. Engagements start with a two-week positioning sprint and a fixed written quote, and clients own the code, the data and the models at handover.",
+      "Contributed to product engineering and software development. PostDock is an AI-native studio offering AI Lab (data, models, agents), Product, Growth and Launch. Engagements start with a two-week positioning sprint and a fixed written quote, and clients own the code, data and models at handover.",
     pillar: "Products & Platforms",
     categories: ["Software Engineering", "AI/ML"],
     status: "Active",
     year: null,
-    period: null,
-    role: "Engineering",
+    period: "October 2026 – Present",
+    role: "Engineering Contributor",
     team: "Studio team",
     stack: [],
     links: [{ label: "postdock.co", href: "https://postdock.co" }],
     body: [
       {
         h: "My part",
-        p: ["I contribute to the studio's engineering."],
+        p: ["Contributed to product engineering and software development."],
       },
     ],
     revisions: [
@@ -532,20 +527,18 @@ export const projects: Project[] = [
     slug: "unirgb",
     sheet: "T-202",
     rank: 4,
-    lede: "PC lighting without vendor software, with the writes that could brick hardware fenced off.",
+    lede: "PC lighting without vendor software across five device types.",
     brief: {
       problem:
-        "RGB control usually means several heavy vendor apps fighting over the same devices. And RAM lighting goes over SMBus, the same bus as memory configuration, where a wrong write can brick hardware.",
+        "Control supported PC lighting devices from one Windows app without their vendor applications.",
       built: [
         "All of it, from the device protocols to the installer: a Tk window and tray app, per-device adapters, and an elevated helper for the features that need a driver.",
-        "A Device Lab that simulates the RAM controllers on a virtual bus, with byte traces, tripwires and fault injection.",
-        "145 tests on Windows CI, including one that fails the build if any SMBus primitive appears in the app package.",
-        "A clean antivirus scan. Defender flagged the one-file build as a trojan, a false positive; a folder build without UPX and a locally compiled bootloader fixed it.",
+        "Support for five device types: a Razer mouse, MSI Mystic Light controller, Evision V2 keyboards, an Ant Esports AIO pump display and ENE-controlled RAM.",
+        "A Device Lab that simulates RAM controllers on a virtual bus.",
+        "145 automated tests on Windows CI.",
       ],
-      decision:
-        "Make the dangerous thing impossible, not just discouraged: memory-configuration and power-controller addresses are fenced off, and only the elevated helper can touch the bus.",
       outcome:
-        "Released as v0.3.0, with checksums on every release. Not code-signed yet, so Windows SmartScreen warns on install.",
+        "Released as v0.3.0, with checksums on every release.",
     },
     hasPage: true,
     visibility: "public",
@@ -575,18 +568,15 @@ export const projects: Project[] = [
     body: [
       { h: "What I did", p: ["Designed and wrote it, from the device protocols to the installer."] },
       {
-        h: "Safety first, because some of these writes can brick hardware",
+        h: "Device access",
         ul: [
-          "RAM lighting goes over SMBus, so addresses for memory configuration and power controllers are fenced off and can't be addressed.",
-          "Every transfer holds the system-wide SMBus mutex.",
-          "A test fails the build if any SMBus primitive appears in the app package. Only the elevated helper can touch the bus.",
-          "The helper accepts a fixed list of requests over a named pipe that only you and the system can open, and it exits after 60 seconds idle.",
-          "The pump display shares a chip with other gadgets, so UniRGB sends nothing to it until you confirm it's your cooler.",
+          "An elevated hardware helper handles the features that need a driver and exits after 60 seconds of inactivity.",
+          "The helper accepts a fixed list of requests over a named pipe.",
         ],
       },
       {
         h: "Testing without the hardware",
-        p: ["A Device Lab simulates the RAM controllers on a virtual bus, with byte traces, tripwires and fault injection. The app is tested never to import it. 145 tests run on Windows in CI."],
+        p: ["A Device Lab simulates RAM controllers on a virtual bus. 145 automated tests run on Windows CI."],
       },
       {
         h: "The antivirus problem",
@@ -644,7 +634,7 @@ export const projects: Project[] = [
     stack: ["Python", "FastAPI", "httpx", "Pydantic v2", "Tesseract", "Gemini", "Streamlit"],
     // No public link.
     links: [],
-    related: [{ label: "Related publication (second author)", href: "/research" }],
+    related: [{ label: "Related publication (Second Author)", href: "/research" }],
     body: [
       {
         h: "The pipeline",
@@ -664,7 +654,7 @@ export const projects: Project[] = [
       {
         h: "How it relates to the paper",
         p: [
-          "This came out of the same capstone as the IEEE Access paper I co-authored, but it is a different implementation. The paper's pipeline uses a YOLOv11-based detector with multi-scale attention, EasyOCR and PaddleOCR recognition, and a translation step; that code lives in the first author's repository. LinguaLens is my service architecture built on Tesseract and Gemini.",
+          "This came out of the same capstone as the IEEE Access paper, where I am Second Author, but it is a different implementation. The paper's pipeline uses a YOLOv11-based detector with multi-scale attention, EasyOCR and PaddleOCR recognition, and a translation step; that code lives in the first author's repository. LinguaLens is my service architecture built on Tesseract and Gemini.",
         ],
       },
     ],
@@ -822,13 +812,13 @@ export const publication: Publication = {
   categories: ["Research", "AI/ML"],
   status: "Released",
   year: 2026,
-  role: "Second author: web application and backend",
+  role: "Second Author",
   title:
     "An End-to-End Deep Learning Driven Web Application for Multilingual Scene Text Understanding and Translation Using Multi-Scale CBAM and Cross-Attention Mechanism",
   summary:
     "Text in photos of streets and signboards defeats most OCR: clutter, perspective, and scripts with very different stroke widths. The paper builds an end-to-end framework that detects, recognises and translates multilingual scene text, delivered as a web application. Detection uses a YOLOv11 baseline with a multi-scale attention module (three parallel kernel sizes for different stroke widths) and cross-attention between a deep branch and a high-resolution branch. Recognition uses EasyOCR and a fine-tuned PaddleOCR model.",
   description:
-    "IEEE Access (2026): multilingual scene-text understanding and translation. Second author; web application and backend.",
+    "IEEE Access (2026): multilingual scene-text understanding and translation. Second Author.",
   authors: [
     { name: "T. R. S. Santhosh", isSelf: false },
     { name: "A. Saha", isSelf: true },
@@ -843,7 +833,7 @@ export const publication: Publication = {
   doi: "10.1109/ACCESS.2026.3752123",
   articleNumber: "11783363",
   licence: { name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" },
-  contribution: "Web application and backend implementation",
+  contribution: "Second Author",
   results: [
     { measure: "Detection H-mean", mlt2019: "75.16%", rects: "86.66%" },
     { measure: "Detection mAP@0.5", mlt2019: "0.663", rects: "0.797" },
@@ -857,10 +847,7 @@ export const publication: Publication = {
       href: "https://github.com/SaiSanthosh1508/End-to-End-Text-Translation-Pipeline",
     },
   ],
-  revisions: [
-    { rev: "A", change: "The published research: method, models, training and evaluation", attribution: "co-authored", credits: [{ who: "co-authors", part: "the paper's four authors; individual roles not stated" }] },
-    { rev: "B", change: "Web application and backend implementation", attribution: "AS", credits: [{ who: "AS" }] },
-  ],
+  revisions: [],
   related: ["lingualens"],
   evidence: ["RP-1", "RP-2", "RP-3", "RP-4", "RP-5", "RP-7"],
 };
@@ -908,7 +895,7 @@ export const previews: Record<string, { src: string; alt: string }> = {
 };
 
 /** The stack map's projects and groups. Every tool comes from one of these projects' `stack`. */
-const stackProjects = ["median-cms", "cardboard-trading", "pyxtrace", "unirgb", "lingualens", "tenantscope"].map(
+const stackProjects = ["profound-cms", "cardboard-trading", "pyxtrace", "unirgb", "lingualens", "tenantscope"].map(
   (slug) => {
     const project = publicProjects.find((p) => p.slug === slug);
     if (!project) throw new Error(`content.ts: stack map project ${slug} is not public`);
@@ -1013,7 +1000,7 @@ export const register: RegisterRow[] = [
   );
 
 // ---------------------------------------------------------------------------
-// MedianCMS work log: notes of the median-cms project
+// Profound CMS work log
 // ---------------------------------------------------------------------------
 
 export type WorkPost = {
@@ -1168,7 +1155,7 @@ export const workPosts: WorkPost[] = [
     body: [
       {
         p: [
-          "create-median-app is a published npm CLI that scaffolds an app pre-wired to the CMS. I did not create it and I do not maintain it — a colleague owns roughly three quarters of it. I contributed one feature, and it is the one that made the tool stop contradicting the product.",
+          "A published npm CLI scaffolds an app pre-wired to the CMS. I did not create or maintain it — a colleague owns roughly three quarters of it. I contributed one feature, and it is the one that made the tool stop contradicting the product.",
         ],
       },
       {
@@ -1390,10 +1377,10 @@ export const workPosts: WorkPost[] = [
 // ---------------------------------------------------------------------------
 
 export const about = [
-  "I'm a software engineer from India, with a B.Tech in Computer Science from VIT-AP (2022–2026, CGPA 9.25).",
-  "For most of 2026 I was a contract engineer on MedianCMS, a multi-tenant headless CMS built by a six-person team. My work there was the unglamorous kind that decides whether a product can be trusted: scoping the database by tenant, chasing three slow endpoints down to a missing index and a query that scanned every tenant, writing about a third of the test code, and designing the engine that lets editors rename a URL without silently breaking the pages behind it.",
+  "I'm a software engineer from India, with a B.Tech in Computer Science and Engineering from VIT-AP (September 2022 – May 2026, CGPA 9.25).",
+  "From January to August 2026 I worked as a Software Engineer (Contract) with Profound (Cooper Square Technologies Inc.), through EngManagerXYZ LLC, on a multi-tenant CMS platform whose product identity was established after my contract ended. My contributions included tenant scoping, query improvements, tests and a route-renaming engine.",
   "Since October I've worked on Cardboard, a Magic: The Gathering and Pokémon catalog built in Rust on Cloudflare Workers. The platform is its owner's. I built the Pokémon import, search, deck rules and set pages on top of the owner's catalog design, extended the owner's price refresh to Pokémon, ported the deck builder to Rust, built a local game-shop finder from OpenStreetMap, and ran a security audit and shipped its fixes.",
-  "I work on engineering at PostDock, an AI-native studio, and I'm second author on an IEEE Access paper about reading and translating multilingual text in photos. My part of that paper was the web application and backend.",
+  "At PostDock, I contributed to product engineering and software development. I am Second Author on an IEEE Access paper about reading and translating multilingual text in photos.",
   "I like problems where “mostly right” isn't good enough, and I try to leave behind a check that will notice if things stop being right. When I don't have a number, I say so instead of rounding one up.",
 ];
 
@@ -1401,17 +1388,17 @@ export const principles = [
   {
     href: "/work/pyxtrace",
     title: "Measure before fixing, and keep the measurement.",
-    body: "PyxTrace exists because timings can't be gated on. The MedianCMS performance post admits the after-numbers were never recorded, and the lesson is stated plainly.",
+    body: "PyxTrace exists because timings can't be gated on. The CMS performance post admits the after-numbers were never recorded, and the lesson is stated plainly.",
   },
   {
-    href: "/work/median-cms",
+    href: "/work/profound-cms",
     title: "Decide where automation stops.",
     body: "The route resolver auto-fixes only at ≥90 confidence and takes the minimum, not the average. Pokémon legality says “unresolved” rather than guess.",
   },
   {
     href: "/work/unirgb",
-    title: "Make the dangerous thing impossible, not just discouraged.",
-    body: "UniRGB's address fences and banned-primitive test. Cardboard's private-network guard on its website verifier. Tenant filters inside the function, not in the caller.",
+    title: "Put checks close to the boundary.",
+    body: "UniRGB's 145 automated tests on Windows CI. Cardboard's private-network guard on its website verifier. Tenant filters inside the function, not in the caller.",
   },
   {
     href: "/work/cardboard-trading",
@@ -1421,48 +1408,40 @@ export const principles = [
 ];
 
 export const contact =
-  "If you're hiring for backend, platform or developer-tools work, or want to build something with PostDock, email is best. I read everything.";
+  "If you're hiring for backend, platform or developer-tools work, email is best. I read everything.";
 
 /** The experience ledger, newest first. `href` goes to the work itself. */
 export const experience: {
   period: string;
   org: string;
   role: string;
-  body: string;
+  body?: string;
   href?: string;
 }[] = [
   {
     period: "Oct 2026 – now",
     org: "Cardboard.Trading",
-    role: "Software engineer, with the owner",
+    role: "Engineering Contributor",
     body: "Pokémon as a second game, deck rules, a shop atlas from open data and a security audit, on a Rust catalog running on Cloudflare Workers.",
     href: "/work/cardboard-trading",
   },
   {
-    period: "Current",
-    org: "PostDock",
-    role: "Engineering",
-    body: "An AI-native studio. I contribute to its engineering.",
-    href: "https://postdock.co",
+    period: "January 2026 – August 2026 · Remote",
+    org: "Profound (Cooper Square Technologies Inc.)",
+    role: "Software Engineer (Contract)",
+    body: "Contracting arrangement through EngManagerXYZ LLC. Worked on the CMS platform, whose product identity was established after my engagement ended, contributing tenant scoping, query improvements, tests and a route-renaming engine.",
+    href: "/work/profound-cms",
   },
   {
-    period: "Jan – Aug 2026",
-    org: "MedianCMS",
-    role: "Software engineer, contract",
-    body: "A multi-tenant headless CMS, with a team of six: tenancy, query performance, a third of the test code and a route-rename engine.",
-    href: "/work/median-cms",
-  },
-  {
-    period: "2022 – 2026",
+    period: "September 2022 – May 2026",
     org: "VIT-AP",
     role: "B.Tech, Computer Science and Engineering",
     body: "CGPA 9.25.",
   },
   {
-    period: "During B.Tech",
-    org: "Mozilla Open Source Community, VIT-AP",
-    role: "Technical Lead",
-    body: "Led a team of 12+, mentoring juniors on GitHub workflows.",
+    period: "May 2023 – July 2024",
+    org: "Mozilla Open Source Community (VIT-AP)",
+    role: "Technical Contributor",
   },
   {
     period: "2025",
@@ -1472,12 +1451,12 @@ export const experience: {
   },
 ];
 
-export const certifications = [
-  { name: "Microsoft Certified: Azure AI Engineer Associate", issuer: "Microsoft" },
+export const certifications: { name: string; issuer: string; url?: string }[] = [
   { name: "GitHub Foundations", issuer: "GitHub" },
   {
-    name: "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
+    name: "Oracle Cloud Infrastructure 2025 Certified Generative AI Professional",
     issuer: "Oracle",
+    url: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=243A40396B3C361678D5CB17311B93B41CC82F8D64500AD614406B8B84A161CB",
   },
 ];
 
