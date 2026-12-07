@@ -2,14 +2,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
-import { projects } from "./content";
+import { sheets, workPosts, type Visibility } from "./content";
 import { components } from "./mdx-components";
 
 /**
  * Write-ups are MDX files under content/projects/<project-slug>/. The filename
  * is the URL slug, so content/projects/pyxtrace/foo.mdx is served at
- * /projects/pyxtrace/foo. A project with no folder simply has no write-ups.
- * Files are read and compiled at build time; every page stays static.
+ * /work/pyxtrace/foo. A project with no folder simply has no write-ups, and
+ * only public projects with a page are read. Files are read and compiled at
+ * build time; every page stays static.
  *
  * Every file starts with frontmatter:
  *
@@ -84,23 +85,69 @@ function parse(
 
 /** One project's write-ups, newest first. */
 export async function getWriteups(project: string): Promise<Writeup[]> {
+  if (!sheets.some((p) => p.slug === project)) return [];
   const all = await Promise.all(
     slugsFor(project).map(async (slug) => (await load(project, slug)).meta),
   );
   return all.sort((a, b) => b.date.localeCompare(a.date));
 }
 
-/** Every write-up on the site, across all projects. */
-export async function getAllWriteups(): Promise<Writeup[]> {
-  const perProject = await Promise.all(
-    projects.map((project) => getWriteups(project.slug)),
-  );
-  return perProject.flat();
-}
-
 export async function getWriteup(project: string, slug: string) {
+  if (!sheets.some((p) => p.slug === project)) return undefined;
   if (!slugsFor(project).includes(slug)) return undefined;
   return load(project, slug);
+}
+
+/** A write-up or log entry. One project has many notes; a note belongs to one project. */
+export type Note = {
+  slug: string;
+  project: string;
+  title: string;
+  date: string | null;
+  period?: string;
+  summary: string;
+  source: { kind: "mdx"; path: string } | { kind: "workPost"; slug: string };
+  tags: string[];
+  evidence: string[];
+  visibility: Visibility;
+};
+
+/** Every public note: the MedianCMS work log (oldest first), then each project's MDX. */
+export async function getNotes(project?: string): Promise<Note[]> {
+  const log: Note[] = workPosts.map((post) => ({
+    slug: post.slug,
+    project: "median-cms",
+    title: post.title,
+    date: null,
+    period: post.period,
+    summary: post.dek,
+    source: { kind: "workPost", slug: post.slug },
+    tags: post.tags,
+    evidence: post.evidence,
+    visibility: "public",
+  }));
+  const mdx = (
+    await Promise.all(sheets.map((p) => getWriteups(p.slug)))
+  ).flat().map(
+    (w): Note => ({
+      slug: w.slug,
+      project: w.project,
+      title: w.title,
+      date: w.date,
+      summary: w.description,
+      source: { kind: "mdx", path: `content/projects/${w.project}/${w.slug}.mdx` },
+      tags: w.tags,
+      evidence: [],
+      visibility: "public",
+    }),
+  );
+  // A note is rendered only if both it and its parent project are public.
+  return [...log, ...mdx].filter(
+    (note) =>
+      note.visibility === "public" &&
+      sheets.some((p) => p.slug === note.project) &&
+      (!project || note.project === project),
+  );
 }
 
 /** "2026-10-01" → "1 Oct 2026". Parsed as UTC so the day never shifts. */

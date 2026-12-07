@@ -62,7 +62,7 @@ Fewer operations also doesn't always mean faster, so gate on counts and confirm 
 
 ## Overhead
 
-Tracing every call costs something, and I'd rather publish the number than have someone find it. On real code (sqlglot parsing 838 SQL statements) it's about 9x, against 3.4x for `cProfile`, so trace a representative benchmark, not your whole test suite. The repo's CI fails any change that pushes overhead past 150x.
+Tracing every call costs something, and I'd rather publish the number than have someone find it. On real code (sqlglot parsing 838 SQL statements) it's about 9x, against 3.4x for `cProfile`, so trace a representative benchmark, not your whole test suite. The repo's CI fails any change that pushes overhead past 150x. (Update for 4.0.0: PyxTrace now runs your existing pytest suite on both commits, and only the tests affected by the change run again.)
 
 ## What changed from 1.x
 

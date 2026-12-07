@@ -13,7 +13,7 @@ const flow = "mt-4 first:mt-0 [h2+&]:mt-3 [h3+&]:mt-2";
 export const components: MDXComponents = {
   h2: (props) => (
     <h2
-      className="mt-10 font-mono text-xs uppercase tracking-wider text-muted first:mt-0"
+      className="mt-10 text-(length:--step-1) font-medium tracking-tight text-ink first:mt-0"
       {...props}
     />
   ),
@@ -23,7 +23,7 @@ export const components: MDXComponents = {
   p: (props) => <p className={flow} {...props} />,
   ul: (props) => (
     <ul
-      className={`${flow} space-y-3 [&>li]:relative [&>li]:pl-6 [&>li]:before:absolute [&>li]:before:left-0 [&>li]:before:top-2 [&>li]:before:h-px [&>li]:before:w-3 [&>li]:before:bg-rule [&>li]:before:content-['']`}
+      className={`${flow} space-y-3 [&>li]:relative [&>li]:pl-6 [&>li]:before:absolute [&>li]:before:left-0 [&>li]:before:top-2 [&>li]:before:h-px [&>li]:before:w-3 [&>li]:before:bg-muted [&>li]:before:content-['']`}
       {...props}
     />
   ),
@@ -34,8 +34,7 @@ export const components: MDXComponents = {
     />
   ),
   a: ({ href = "", ...props }) => {
-    const className =
-      "border-b border-rule text-ink transition-colors hover:border-accent hover:text-accent";
+    const className = "link text-ink";
     return href.startsWith("/") || href.startsWith("#") ? (
       <Link href={href} className={className} {...props} />
     ) : (
@@ -58,7 +57,7 @@ export const components: MDXComponents = {
   ),
   pre: (props) => (
     <pre
-      className={`${flow} overflow-x-auto border border-rule bg-surface p-4 font-mono text-xs leading-relaxed text-ink [&>code]:bg-transparent [&>code]:p-0 [&>code]:text-[1em]`}
+      className={`${flow} overflow-x-auto border border-rule bg-surface p-4 font-mono text-xs leading-relaxed text-ink sm:text-[0.71875rem] [&>code]:bg-transparent [&>code]:p-0 [&>code]:text-[1em]`}
       {...props}
     />
   ),
@@ -69,7 +68,7 @@ export const components: MDXComponents = {
   ),
   th: (props) => (
     <th
-      className="whitespace-nowrap border-b border-rule py-2 pr-4 text-left font-mono text-xs font-normal uppercase tracking-wider text-muted last:pr-0"
+      className="whitespace-nowrap border-b border-ink py-2 pr-4 text-left text-sm font-normal text-muted last:pr-0"
       {...props}
     />
   ),

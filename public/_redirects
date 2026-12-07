@@ -1,0 +1,8 @@
+# Retired URLs, applied by Cloudflare Workers static assets. First match wins.
+# 308 is permanent; clients cache it for good.
+# SafeRoute India is unpublished for now; listed before the generic rule.
+/projects/saferoute-india /work 308
+/projects/:project /work/:project 308
+/projects/:project/:slug /work/:project/:slug 308
+/work/profound /work/median-cms 308
+/work/profound/:slug /work/median-cms/:slug 308

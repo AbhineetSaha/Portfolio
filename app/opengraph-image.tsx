@@ -1,9 +1,12 @@
 import { ImageResponse } from "next/og";
-import { site } from "./content";
+import { headline, site } from "./content";
+
+// Required by output: "export"; this route is prerendered at build time.
+export const dynamic = "force-static";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = `${site.name} — ${site.role}`;
+export const alt = `${site.name}, ${site.role}: ${headline}`;
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -14,28 +17,20 @@ export default function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
+          justifyContent: "space-between",
           background: "#fbfaf7",
           color: "#1a1917",
-          padding: "96px",
+          padding: "80px 88px",
         }}
       >
-        <div style={{ fontSize: 88, letterSpacing: "-0.03em" }}>
-          {site.name}
+        <div style={{ display: "flex", fontSize: 30, color: "#6d6a63" }}>
+          {site.name}, software engineer
         </div>
-        <div style={{ display: "flex", fontSize: 34, color: "#9c4221" }}>
-          {site.role}
+        <div style={{ display: "flex", fontSize: 66, lineHeight: 1.05, letterSpacing: "-0.035em", maxWidth: 1000 }}>
+          {headline}
         </div>
-        <div
-          style={{
-            marginTop: 48,
-            fontSize: 30,
-            color: "#6d6a63",
-            maxWidth: 820,
-            lineHeight: 1.4,
-          }}
-        >
-          CMS infrastructure, backend systems and developer tooling.
+        <div style={{ display: "flex", fontSize: 26, color: "#9c4221" }}>
+          MedianCMS · Cardboard.Trading · PyxTrace · UniRGB · IEEE Access
         </div>
       </div>
     ),
