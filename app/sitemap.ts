@@ -1,30 +1,26 @@
 import type { MetadataRoute } from "next";
-import { projects, site, profound, workPosts } from "./content";
-import { getAllWriteups } from "./writeups";
+import { publication, sheets, site } from "./content";
+import { getNotes } from "./writeups";
 
+/** Canonical public URLs only: no redirected URLs, no fragments, nothing unpublished. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const writeups = await getAllWriteups();
+  const notes = await getNotes();
 
   return [
     { url: site.url, changeFrequency: "monthly", priority: 1 },
-    ...projects.map((project) => ({
-      url: `${site.url}/projects/${project.slug}`,
+    ...["/work", publication.route, "/notes"].map((path) => ({
+      url: `${site.url}${path}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    ...writeups.map((post) => ({
-      url: `${site.url}/projects/${post.project}/${post.slug}`,
-      lastModified: post.date,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
-    {
-      url: `${site.url}/work/${profound.slug}`,
+    ...sheets.map((project) => ({
+      url: `${site.url}/work/${project.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,
-    },
-    ...workPosts.map((post) => ({
-      url: `${site.url}/work/${profound.slug}/${post.slug}`,
+    })),
+    ...notes.map((note) => ({
+      url: `${site.url}/work/${note.project}/${note.slug}`,
+      ...(note.date && { lastModified: note.date }),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),

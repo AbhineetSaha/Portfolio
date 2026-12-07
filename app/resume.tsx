@@ -1,14 +1,22 @@
 "use client";
 
 import { useRef } from "react";
-import { resumePdf, site } from "./content";
+
+// Kept here, not in content.ts: this file runs in the browser, and importing content.ts would ship all of it.
+const resumePdf = "/Abhineet_Saha_s_Resume.pdf";
 
 /**
  * The résumé PDF in a native <dialog>. showModal() gives the focus trap, the
  * inert background and Esc-to-close for free — none of that is worth
  * reimplementing.
  */
-export function ResumeButton() {
+export function ResumeButton({
+  className,
+  label = "Résumé",
+}: {
+  className?: string;
+  label?: string;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
 
   return (
@@ -16,9 +24,9 @@ export function ResumeButton() {
       <button
         type="button"
         onClick={() => ref.current?.showModal()}
-        className="border-b border-rule pb-0.5 text-muted transition-colors hover:border-accent hover:text-ink"
+        className={className}
       >
-        Résumé
+        {label}
       </button>
 
       <dialog
@@ -33,24 +41,22 @@ export function ResumeButton() {
         // rendered inline on page load.
         className="m-auto h-[90dvh] w-[min(56rem,94vw)] flex-col border border-rule bg-paper p-0 text-ink backdrop:bg-ink/50 open:flex"
       >
-        <div className="flex items-baseline justify-between gap-4 border-b border-rule px-5 py-3">
-          <p className="font-mono text-xs uppercase tracking-wider text-muted">
-            {site.name} — Résumé
-          </p>
-          <div className="flex gap-4 font-mono text-xs">
+        <div className="flex items-center justify-between gap-4 border-b border-rule px-5 py-3 text-sm">
+          <p className="text-muted">Abhineet Saha, résumé</p>
+          <div className="flex gap-5">
             <a
               href={resumePdf}
               download
               className="text-muted transition-colors hover:text-accent"
             >
-              Download ↓
+              Download PDF
             </a>
             <button
               type="button"
               onClick={() => ref.current?.close()}
               className="text-muted transition-colors hover:text-ink"
             >
-              Close ✕
+              Close
             </button>
           </div>
         </div>
@@ -66,11 +72,8 @@ export function ResumeButton() {
           <div className="flex h-full items-center justify-center p-8 text-center">
             <p className="leading-relaxed text-ink/85">
               Your browser won&rsquo;t display the PDF inline.{" "}
-              <a
-                href={resumePdf}
-                className="border-b border-rule pb-0.5 transition-colors hover:border-accent hover:text-accent"
-              >
-                Open it in a new tab ↗
+              <a href={resumePdf} className="link">
+                Open it in a new tab
               </a>
             </p>
           </div>
