@@ -22,7 +22,7 @@ export const links = {
   github: "https://github.com/AbhineetSaha",
   linkedin: "https://www.linkedin.com/in/abhineetsaha/",
   leetcode: "https://leetcode.com/u/AbhineetSaha/",
-  email: "abhineetsaha.work@gmail.com",
+  email: "abhineetsaha.2004@gmail.com",
   /** This site's own repository. */
   source: "https://github.com/AbhineetSaha/portfolio",
 };
