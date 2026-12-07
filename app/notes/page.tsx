@@ -23,7 +23,7 @@ export default async function NotesPage() {
         <h1 className="text-(length:--step-4) leading-none font-medium tracking-[-0.035em]">Notes</h1>
         <p className="mt-5 max-w-[56ch] text-(length:--step-1) leading-snug text-ink/80">
           Write-ups of individual pieces of work: what broke, what I changed, and what
-          I&rsquo;d do differently. The MedianCMS log reads best in order.
+          I&rsquo;d do differently. The CMS work log reads best in order.
         </p>
 
         {groups.map(({ project, notes }) => (

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CopyButton } from "../components/copy-button";
 import { citation, publication, site } from "../content";
 import { jsonLd, pageMeta, person } from "../meta";
-import { Container, Ownership } from "../section";
+import { Container } from "../section";
 
 export const metadata = pageMeta({
   title: `${publication.venue} (${publication.year})`,
@@ -38,8 +38,7 @@ export default function ResearchPage() {
     ["DOI", publication.doi],
     ["Article", publication.articleNumber],
     ["Licence", `Open access, ${publication.licence.name}`],
-    ["Position", "Second of four authors"],
-    ["My part", publication.contribution],
+    ["Position", "Second Author"],
   ];
 
   return (
@@ -113,17 +112,10 @@ export default function ResearchPage() {
             </div>
             <p className="mt-3 text-sm text-muted">As reported in the paper&rsquo;s abstract.</p>
 
-            <h2 className="mt-16 border-t border-ink pt-5 text-sm font-medium">Who did what</h2>
+            <h2 className="mt-16 border-t border-ink pt-5 text-sm font-medium">Author position</h2>
             <p className="mt-6 leading-relaxed text-ink/85">
-              I&rsquo;m the second of four authors. My part was the web application and
-              backend implementation. The method, the models and the experiments are the
-              published research of the paper&rsquo;s authors as a whole, and I don&rsquo;t
-              claim them.
+              Second Author.
             </p>
-            <div className="mt-6">
-              <Ownership revisions={publication.revisions} />
-            </div>
-
             <h2 className="mt-16 border-t border-ink pt-5 text-sm font-medium">Related</h2>
             <ul className="mt-6 space-y-2">
               {publication.links.slice(1).map((l) => (

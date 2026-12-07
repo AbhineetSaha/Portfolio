@@ -23,7 +23,7 @@ static export. Redirects for retired URLs live in [`public/_redirects`](public/_
 
 All copy lives in [`app/content.ts`](app/content.ts): identity, the headline and
 hero status board, projects and their briefs, experience, the publication, the
-MedianCMS work log, About, links. Nothing is
+CMS work log, About, links. Nothing is
 hardcoded into markup, so changing a word never means touching a component.
 
 Adding a project means appending to the `projects` array with
@@ -54,8 +54,8 @@ tags: [Python, CI]
 
 A project with no folder (or an empty one) simply shows no write-ups. Element
 styles for MDX live in [`app/mdx-components.tsx`](app/mdx-components.tsx). The
-MedianCMS log entries are `workPosts` in `content.ts`, served at
-`/work/median-cms/<slug>`.
+CMS log entries are `workPosts` in `content.ts`, served at
+`/work/profound-cms/<slug>`.
 
 Ground rule for this file: nothing goes in that isn't verifiable or true.
 No invented metrics, no rounded-up scope, no implementation details of
@@ -86,7 +86,7 @@ app/
 content/
 └── projects/<slug>/*.mdx # write-ups, one folder per project
 public/work/              # real screenshots and the PyxTrace demo recording
-next.config.ts            # permanent redirects from the retired /projects and /work/profound URLs
+next.config.ts            # permanent redirects from retired legacy routes
 ```
 
 Design tokens live at the top of [`app/globals.css`](app/globals.css): seven

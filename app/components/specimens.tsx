@@ -69,16 +69,14 @@ export function UniRgbApp() {
   );
 }
 
-/** UniRGB's privilege boundary, drawn as the path a write takes. */
+/** UniRGB's device-access flow. */
 export function UniRgbGuards() {
   const node = "border border-ink/70 bg-paper px-3 py-2.5 text-sm";
-  const guard = "flex gap-2 text-sm leading-snug text-ink/85";
   const lane = "grid content-start gap-3";
   return (
     <figure className="grid-paper border border-rule p-5 sm:p-7">
       <figcaption className="max-w-[60ch] text-sm leading-relaxed text-muted">
-        How a lighting write reaches the hardware. Everything left of the line runs as
-        you; only the helper on the right can touch the RAM controllers&rsquo; bus.
+        Device access through the application and its optional hardware helper.
       </figcaption>
       <div className="mt-6 grid gap-6 md:grid-cols-[1fr_auto_1fr]">
         <div className={lane}>
@@ -91,15 +89,6 @@ export function UniRgbGuards() {
             Device adapters over HID
             <span className="block text-xs text-muted">mouse, keyboard, MSI controller, pump display</span>
           </div>
-          <p className={guard}>
-            <span aria-hidden className="text-accent">⊘</span>
-            The pump display shares a chip with other gadgets, so nothing is sent until
-            you confirm it&rsquo;s your cooler.
-          </p>
-          <p className={guard}>
-            <span aria-hidden className="text-accent">⊘</span>
-            A test fails the build if any SMBus primitive appears in the app package.
-          </p>
         </div>
 
         <div aria-hidden className="hidden w-px bg-ink/70 md:block" />
@@ -108,7 +97,7 @@ export function UniRgbGuards() {
           <p className="text-xs text-muted">Elevated, optional</p>
           <div className={node}>
             Named pipe
-            <span className="block text-xs text-muted">a fixed list of requests; only you and SYSTEM can open it</span>
+            <span className="block text-xs text-muted">a fixed list of requests</span>
           </div>
           <div className={node}>
             Hardware helper
@@ -118,15 +107,6 @@ export function UniRgbGuards() {
             PawnIO driver, then SMBus
             <span className="block text-xs text-muted">RAM lighting, CPU temperature</span>
           </div>
-          <p className={guard}>
-            <span aria-hidden className="text-accent">⊘</span>
-            Memory-configuration and power-controller addresses are fenced off and can&rsquo;t
-            be addressed.
-          </p>
-          <p className={guard}>
-            <span aria-hidden className="text-accent">⊘</span>
-            Every transfer holds the system-wide SMBus mutex.
-          </p>
         </div>
       </div>
     </figure>
@@ -249,7 +229,7 @@ export function LinguaLensPipeline() {
  * to imagine it. Screenshots wait for each owner's permission.
  */
 const specimens: Record<string, React.ReactNode> = {
-  "median-cms": <ResolverDemo />,
+  "profound-cms": <ResolverDemo />,
   pyxtrace: <NoiseDemo />,
   unirgb: (
     <div className="space-y-10">

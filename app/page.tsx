@@ -255,7 +255,9 @@ export default async function Home() {
                       )}
                       <span className="font-normal text-muted">, {item.role}</span>
                     </h3>
-                    <p className="mt-1 max-w-[64ch] leading-relaxed text-ink/80">{item.body}</p>
+                    {item.body && (
+                      <p className="mt-1 max-w-[64ch] leading-relaxed text-ink/80">{item.body}</p>
+                    )}
                   </div>
                 </li>
               );
@@ -265,7 +267,11 @@ export default async function Home() {
         <div data-reveal="" className="mt-8 grid gap-x-8 gap-y-2 sm:grid-cols-[9rem_1fr]">
           <p className="text-sm text-muted">Certifications</p>
           <ul className="space-y-1 text-ink/85">
-            {certifications.map((c) => <li key={c.name}>{c.name}</li>)}
+            {certifications.map((c) => (
+              <li key={c.name}>
+                {c.url ? <a href={c.url} className="hover:text-accent">{c.name}</a> : c.name}
+              </li>
+            ))}
           </ul>
         </div>
       </Section>
@@ -292,8 +298,7 @@ export default async function Home() {
               ))}
             </p>
             <p className="mt-4 max-w-[62ch] leading-relaxed text-ink/80">
-              Second author. My part was the {publication.contribution.toLowerCase()}; the
-              method, models and experiments belong to the paper&rsquo;s authors as a whole.
+              Second Author.
             </p>
             <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
               {publication.links.slice(0, 2).map((l) => (

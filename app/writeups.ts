@@ -112,11 +112,11 @@ export type Note = {
   visibility: Visibility;
 };
 
-/** Every public note: the MedianCMS work log (oldest first), then each project's MDX. */
+/** Every public note: the Profound CMS work log (oldest first), then each project's MDX. */
 export async function getNotes(project?: string): Promise<Note[]> {
   const log: Note[] = workPosts.map((post) => ({
     slug: post.slug,
-    project: "median-cms",
+    project: "profound-cms",
     title: post.title,
     date: null,
     period: post.period,

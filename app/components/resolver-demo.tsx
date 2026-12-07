@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 /**
- * An illustration of the MedianCMS route-rename resolver. The threshold (90)
+ * An illustration of the CMS route-rename resolver. The threshold (90)
  * and the min() rule are the shipped design; the documents and scores below
  * are made up for the demo, and the match reasons are the mechanisms the
  * resolver really has (primary slug, alias fields, spelling tolerance,
