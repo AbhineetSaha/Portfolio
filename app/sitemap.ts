@@ -2,6 +2,9 @@ import type { MetadataRoute } from "next";
 import { publication, sheets, site } from "./content";
 import { getNotes } from "./writeups";
 
+// Required by output: "export"; this route is prerendered at build time.
+export const dynamic = "force-static";
+
 /** Canonical public URLs only: no redirected URLs, no fragments, nothing unpublished. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const notes = await getNotes();

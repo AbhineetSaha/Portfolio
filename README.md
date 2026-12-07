@@ -9,9 +9,15 @@ homepage (`app/components/resolver-demo.tsx`, `app/components/noise-demo.tsx`).
 
 ```bash
 npm run dev     # http://localhost:3000
-npm run build   # production build
+npm run build   # production build (static export to out/)
 npm run lint    # eslint
+npm run preview # build, then serve out/ on the Workers runtime (http://localhost:8787)
+npm run deploy  # build, then deploy to Cloudflare Workers (`wrangler login` first)
 ```
+
+Hosting is an assets-only Cloudflare Worker ([`wrangler.jsonc`](wrangler.jsonc)) serving the
+static export. Redirects for retired URLs live in [`public/_redirects`](public/_redirects);
+`next.config.ts` redirects don't run in an export.
 
 ## Editing content
 
