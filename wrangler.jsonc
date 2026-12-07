@@ -3,8 +3,8 @@
   // Must match the Worker that Cloudflare Workers Builds is connected to, or the build refuses to deploy.
   "name": "portfolio",
   "compatibility_date": "2026-12-01",
-  // Wrangler builds before every deploy and dev run, so out/ exists even when Workers Builds has no build command set.
-  "build": { "command": "npm run build" },
+  // Workers Builds deploys pull-request branches with `wrangler preview`, which refuses to run without this block.
+  "previews": {},
   // Assets-only Worker: `next build` writes the static export to ./out.
   "assets": {
     "directory": "./out",
