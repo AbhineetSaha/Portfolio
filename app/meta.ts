@@ -4,8 +4,8 @@ import { links, publication, site } from "./content";
 /**
  * Per-route metadata. Every route sets its own canonical, because metadata
  * merges shallowly and the root layout's canonical would otherwise point every
- * page at the homepage. Setting openGraph replaces the inherited one, image
- * included, so the site card is named explicitly.
+ * page at the homepage. No images here: each route's colocated opengraph-image
+ * file supplies its own card, and twitter falls back to it.
  */
 export function pageMeta({
   title,
@@ -30,7 +30,6 @@ export function pageMeta({
     description,
     url: `${site.url}${path}`,
     siteName: site.name,
-    images: "/opengraph-image",
   };
   return {
     title,
@@ -52,7 +51,6 @@ export function pageMeta({
       card: "summary_large_image",
       title: shared.title,
       description,
-      images: "/opengraph-image",
     },
   };
 }

@@ -1,3 +1,5 @@
 # Extensionless build output; without this it is served as application/octet-stream.
 /opengraph-image
   Content-Type: image/png
+/*/opengraph-image
+  Content-Type: image/png
