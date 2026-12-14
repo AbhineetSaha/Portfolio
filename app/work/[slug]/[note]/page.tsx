@@ -51,7 +51,7 @@ export default async function NotePage({ params }: PageProps<"/work/[slug]/[note
     description: note.summary,
     url: `${site.url}${path}`,
     mainEntityOfPage: `${site.url}${path}`,
-    image: `${site.url}/opengraph-image`,
+    image: `${site.url}${path}/opengraph-image`,
     ...(note.date && { datePublished: note.date }),
     keywords: note.tags.join(", "),
     author: { "@type": "Person", "@id": person["@id"], name: site.name, url: site.url },
